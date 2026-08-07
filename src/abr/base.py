@@ -1,4 +1,5 @@
 from abc import ABC, abstractmethod
+import logging
 from typing import List, Dict
 from core.media_segment import TileComponentOptions as Tile
 from core.network import Network
@@ -9,6 +10,10 @@ from core.clock import Clock
 class ABR(ABC):
     """Abstract Base Class for Adaptive Bitrate (ABR) algorithms for VPCC streaming."""
     abr_requires_predictor = False
+    
+    def __init__(self):
+        """Initialize the ABR with a logger."""
+        self.logger = logging.getLogger(self.__class__.__name__)
 
     @abstractmethod
     def decide(

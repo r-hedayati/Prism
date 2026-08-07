@@ -55,9 +55,16 @@ class Player:
                 level=logging.INFO,
                 format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
             )
-
+        
         # Create a logger specific to this class
         self.logger = get_run_logger(f"Player[{self.run_id}]")
+        
+        # Configure ABR logger to inherit from the run logger
+        # This ensures ABR logs go to the same file as Player logs
+        run_logger = logging.getLogger(self.run_id) if run_dir else logging.getLogger()
+        abr.logger = run_logger.getChild(f"ABR.{abr.__class__.__name__}")
+        abr.logger.setLevel(logging.INFO)  # Ensure INFO level logs are captured
+        
         self.logger.info("Player initialized with video containing %d tiles.", self.video.num_tiles())
 
     def play(self) -> None:
