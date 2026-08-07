@@ -6,3 +6,10 @@ openpyxl
 
 # Optional: faster ASCII PLY parsing in `src/utils/ply_reader.py`
 # polars
+
+# Optional: required only by `QoEOptABR` in `src/abr/baselines.py` (MILP solving).
+# NOTE ON LICENSING: gurobipy is proprietary, not GPLv3-compatible. It is kept
+# an optional, lazily-imported dependency for exactly that reason -- Prism does
+# not link against it and every other ABR runs without it installed. Free
+# academic licences are available; see https://www.gurobi.com/academia/
+# gurobipy

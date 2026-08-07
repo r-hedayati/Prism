@@ -1,7 +1,19 @@
 import random
 from typing import Dict
-import gurobipy as gp
-from gurobipy import GRB
+
+# gurobipy is proprietary and optional: only QoEOptABR needs it. Importing it at
+# module scope would make every other ABR in this file unimportable on a machine
+# without Gurobi, so it is resolved lazily and QoEOptABR raises a clear error if
+# it is missing.
+try:
+    import gurobipy as gp
+    from gurobipy import GRB
+    _GUROBI_AVAILABLE = True
+except ImportError:  # pragma: no cover - depends on the local environment
+    gp = None
+    GRB = None
+    _GUROBI_AVAILABLE = False
+
 from core.event_logger import EventLogger
 
 from abr.base import ABR
@@ -186,6 +198,14 @@ class QoEOptABR(ABR):
             time_limit: Gurobi time limit in seconds (default: 1.0)
             verbose: Enable Gurobi verbose output (default: False)
         """
+        if not _GUROBI_AVAILABLE:
+            raise ImportError(
+                "QoEOptABR requires the optional 'gurobipy' package and a Gurobi "
+                "licence. Install it with 'pip install gurobipy' (free academic "
+                "licences: https://www.gurobi.com/academia/), or choose another "
+                "ABR -- the rest of this module works without it."
+            )
+
         # ABR.__init__ creates self.logger; QoEOptABR logs during decide(), so
         # without this it only works when Player happens to assign abr.logger.
         super().__init__()
