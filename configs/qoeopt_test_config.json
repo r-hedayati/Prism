@@ -1,0 +1,212 @@
+{
+  "test_suite_name": "QoEOptABR Priority System Tests",
+  "description": "Comprehensive test configurations for QoEOptABR with 5-priority system",
+  
+  "default_abr_config": {
+    "safety_factor": 0.9,
+    "smoothing_factor": 2.0,
+    "buffer_threshold": 2.0,
+    "priority_weights": [1.0, 0.9, 0.7, 0.5, 0.3],
+    "time_limit": 2.0,
+    "verbose": false
+  },
+  
+  "test_scenarios": [
+    {
+      "name": "default_priority",
+      "description": "Default 5-priority configuration",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.9, 0.7, 0.5, 0.3],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "aggressive_priority",
+      "description": "Aggressive FoV focus - strong differentiation",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.8, 0.5, 0.2, 0.05],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "conservative_priority",
+      "description": "Conservative - balanced quality across tiles",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.95, 0.85, 0.7, 0.5],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "uniform_no_priority",
+      "description": "Uniform weights - no prioritization",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 1.0, 1.0, 1.0, 1.0],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "bandwidth_constrained",
+      "description": "Low bandwidth with aggressive priority",
+      "scenario": "constrained",
+      "abr_config": {
+        "safety_factor": 0.85,
+        "smoothing_factor": 3.0,
+        "buffer_threshold": 3.0,
+        "priority_weights": [1.0, 0.7, 0.4, 0.15, 0.03],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "high_quality_premium",
+      "description": "High bandwidth with minimal differentiation",
+      "scenario": "high_quality",
+      "abr_config": {
+        "safety_factor": 0.95,
+        "smoothing_factor": 1.0,
+        "buffer_threshold": 1.5,
+        "priority_weights": [1.0, 0.98, 0.92, 0.85, 0.7],
+        "time_limit": 2.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "live_streaming",
+      "description": "Fast optimization for live streaming",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.88,
+        "smoothing_factor": 2.5,
+        "buffer_threshold": 2.5,
+        "priority_weights": [1.0, 0.85, 0.65, 0.4, 0.2],
+        "time_limit": 0.5,
+        "verbose": false
+      }
+    },
+    {
+      "name": "sports_gaming",
+      "description": "Fast head movements, moderate periphery",
+      "scenario": "all_visible",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 3.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.9, 0.75, 0.55, 0.35],
+        "time_limit": 0.8,
+        "verbose": false
+      }
+    },
+    {
+      "name": "educational",
+      "description": "Slower viewing, focus on FoV center",
+      "scenario": "medium",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 1.5,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.88, 0.65, 0.35, 0.15],
+        "time_limit": 1.5,
+        "verbose": false
+      }
+    },
+    {
+      "name": "mobile_vr",
+      "description": "Mobile VR with limited processing",
+      "scenario": "constrained",
+      "abr_config": {
+        "safety_factor": 0.85,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 3.0,
+        "priority_weights": [1.0, 0.8, 0.55, 0.25, 0.08],
+        "time_limit": 0.6,
+        "verbose": false
+      }
+    },
+    {
+      "name": "stress_test_aggressive",
+      "description": "Stress test with aggressive priority",
+      "scenario": "stress_test",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 0.75, 0.45, 0.2, 0.05],
+        "time_limit": 3.0,
+        "verbose": false
+      }
+    },
+    {
+      "name": "stress_test_uniform",
+      "description": "Stress test with uniform priority",
+      "scenario": "stress_test",
+      "abr_config": {
+        "safety_factor": 0.9,
+        "smoothing_factor": 2.0,
+        "buffer_threshold": 2.0,
+        "priority_weights": [1.0, 1.0, 1.0, 1.0, 1.0],
+        "time_limit": 3.0,
+        "verbose": false
+      }
+    }
+  ],
+  
+  "comparison_groups": [
+    {
+      "group_name": "Priority Weight Comparison",
+      "description": "Compare different priority weight configurations on same scenario",
+      "test_names": [
+        "default_priority",
+        "aggressive_priority",
+        "conservative_priority",
+        "uniform_no_priority"
+      ]
+    },
+    {
+      "group_name": "Network Conditions",
+      "description": "Compare performance under different network conditions",
+      "test_names": [
+        "bandwidth_constrained",
+        "default_priority",
+        "high_quality_premium"
+      ]
+    },
+    {
+      "group_name": "Use Case Scenarios",
+      "description": "Compare different streaming use cases",
+      "test_names": [
+        "live_streaming",
+        "sports_gaming",
+        "educational",
+        "mobile_vr"
+      ]
+    },
+    {
+      "group_name": "Stress Tests",
+      "description": "Stress test scenarios with different priorities",
+      "test_names": [
+        "stress_test_aggressive",
+        "stress_test_uniform"
+      ]
+    }
+  ]
+}
